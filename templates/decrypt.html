@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Decrypt File</h1>
+    <p>Upload an encrypted (.enc) file to restore original content.</p>
+</div>
+
+<div class="card" style="max-width:500px; margin:auto;">
+    <div class="card-header">
+        <h2>🔓 Decrypt File</h2>
+    </div>
+
+    <div class="card-body">
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Select Encrypted File</label>
+                <input type="file" name="file" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                🔓 Decrypt & Download
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

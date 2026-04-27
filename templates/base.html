@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureShare</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        h1, h2, h3 {
+            letter-spacing: 0.3px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .page {
+            padding: 2.5rem 1.8rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: radial-gradient(circle at top, #0f1220, #05070d);
+            color: #cbd5e1;
+        }
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb {
+            background: #2d3456;
+            border-radius: 10px;
+        }
+
+        /* ── Navbar ── */
+        nav {
+            background: rgba(17, 20, 34, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #818cf8;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .nav-user {
+            color: #a5b4fc;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .nav-badge {
+            background: #2a2510;
+            color: #f59e0b;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid #3d3510;
+            font-weight: 600;
+        }
+
+        .nav-link {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.8rem;
+            background: #1a1f35;
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            border: 1px solid #252b42;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+            border-color: #818cf8;
+            background: #23284a;
+        }
+
+        /* ── Page Layout ── */
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: #111422;
+            backdrop-filter: blur(8px);
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .card-header {
+            padding: 1rem 1.4rem;
+            border-bottom: 1px solid #1e2235;
+        }
+
+        .card-body {
+            padding: 1.8rem;
+        }
+
+        /* ── Forms ── */
+        .form-group { margin-bottom: 1.1rem; }
+
+        label {
+            font-size: 0.78rem;
+            color: #9ca3af;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            background: #0d0f1c;
+            border: 1px solid #252b42;
+            border-radius: 8px;
+            color: #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 2px rgba(129,140,248,0.2);
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            padding: 0.6rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(99,102,241,0.4);
+        }
+
+        .btn-danger {
+            background: #450a0a;
+            color: #f87171;
+            border: 1px solid #7f1d1d;
+        }
+
+        .btn-success {
+            background: #064e3b;
+            color: #34d399;
+            border: 1px solid #065f46;
+        }
+
+        /* ── Table ── */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            font-size: 0.7rem;
+            color: #6b7280;
+            padding: 0.7rem;
+            text-align: left;
+        }
+
+        .data-table td {
+            padding: 0.9rem;
+        }
+
+        .data-table tr:hover {
+            background: #141728;
+        }
+
+        /* ── Flash Messages ── */
+        .flash {
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 0.6rem;
+        }
+
+        .flash.success { background: #064e3b; }
+        .flash.error { background: #450a0a; }
+        .flash.info { background: #1e3a5f; }
+
+        /* ── Dashboard Tiles ── */
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .dash-tile {
+            padding: 1.6rem;
+            border-radius: 14px;
+            background: #111422;
+            border: 1px solid #1e2235;
+            transition: all 0.25s;
+            line-height: 1.5;
+        }
+
+        .dash-tile:hover {
+            border-color: #818cf8;
+            transform: translateY(-3px);
+        }
+
+        /* ── Empty State ── */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #6b7280;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a class="brand" href="/">🔐 SecureShare</a>
+
+    <div class="nav-right">
+        {% if session.get('username') %}
+            <span class="nav-user">👤 {{ session['username'] }}</span>
+
+            {% if session['role'] == 'admin' %}
+                <span class="nav-badge">ADMIN</span>
+                <a class="nav-link" href="{{ url_for('admin.dashboard') }}">Admin</a>
+            {% endif %}
+
+            <a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a>
+        {% else %}
+            <a class="nav-link" href="{{ url_for('auth.login') }}">Login</a>
+            <a class="nav-link" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="page">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</div>
+
+</body>
+</html>

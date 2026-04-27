@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header" style="margin-bottom:2.5rem;">
+    <h1 style="font-size:1.8rem; margin-bottom:0.6rem;">Dashboard</h1>
+    <p style="font-size:0.95rem; color:#9ca3af;">
+        Welcome back, 
+        <strong style="color:#818cf8;">{{ username }}</strong>
+    </p>
+</div>
+<!-- Quick Stats (NEW) -->
+<div style="margin:1.2rem 0 2rem 0; line-height:1.8;">
+    <div>🔐 <span style="margin-left:6px;">Secure Storage</span></div>
+    <div>⚡ <span style="margin-left:6px;">Fast Access</span></div>
+    <div>🛡️ <span style="margin-left:6px;">AES-256 Encryption</span></div>
+</div>
+<!-- Main Actions -->
+<div class="dash-grid">
+
+    <!-- Upload -->
+    <a href="{{ url_for('files.upload') }}" class="dash-tile">
+        <span class="tile-icon">📤</span>
+        <div class="tile-title">Upload File</div>
+        <div class="tile-desc">
+            Encrypt and securely store your files
+        </div>
+    </a>
+
+    <!-- Files -->
+    <a href="{{ url_for('files.my_files') }}" class="dash-tile">
+        <span class="tile-icon">📁</span>
+        <div class="tile-title">My Files</div>
+        <div class="tile-desc">
+            Manage, download or delete your files
+        </div>
+    </a>
+
+    <!-- Admin -->
+    {% if role == 'admin' %}
+    <a href="{{ url_for('admin.dashboard') }}" class="dash-tile admin">
+        <span class="tile-icon">🛠️</span>
+        <div class="tile-title" style="color:#fbbf24;">
+            Admin Panel
+        </div>
+        <div class="tile-desc">
+            Manage users, files and system logs
+        </div>
+    </a>
+    {% endif %}
+
+    <!-- Logout -->
+    <a href="{{ url_for('auth.logout') }}" class="dash-tile">
+        <span class="tile-icon">🚪</span>
+        <div class="tile-title">Sign Out</div>
+        <div class="tile-desc">
+            Safely logout from your account
+        </div>
+    </a>
+    <a href="{{ url_for('files.decrypt_upload') }}" class="dash-tile">
+        <span class="tile-icon">🔓</span>
+        <div class="tile-title">Decrypt File</div>
+        <div class="tile-desc">Upload encrypted file and restore it</div>
+    </a>
+
+</div>
+
+<!-- Extra Section (NEW – makes it look premium) -->
+<hr>
+
+<div class="card" style="margin-top: 1.5rem;">
+    <div class="card-header">
+        <h2>🔎 System Info</h2>
+    </div>
+    <div class="card-body">
+        <p style="font-size:0.85rem; color:#9ca3af;">
+            This platform uses <strong style="color:#818cf8;">AES-256 encryption</strong> 
+            to secure your files and <strong style="color:#818cf8;">SHA-256 hashing</strong> 
+            for password protection. Your data remains confidential and protected.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

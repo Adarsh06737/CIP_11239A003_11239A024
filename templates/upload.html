@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Upload File</h1>
+    <p>Your file will be securely encrypted using AES-256 before storage.</p>
+</div>
+
+<div class="card" style="max-width:520px; margin:auto;">
+
+    <div class="card-header">
+        <h2>📤 Upload & Encrypt</h2>
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST"
+              action="{{ url_for('files.upload') }}"
+              enctype="multipart/form-data"
+              onsubmit="return validateFile()">
+
+            <!-- File Input -->
+            <div class="form-group">
+
+                <label>Select File</label>
+
+                <input type="file"
+                       name="file"
+                       id="fileInput"
+                       required
+                       onchange="showFileInfo()">
+
+                <!-- File Info Preview -->
+                <div id="fileInfo"
+                     style="margin-top:0.6rem; font-size:0.75rem; color:#6b7280;">
+                </div>
+
+                <p style="font-size:0.73rem; color:#4b5563; margin-top:0.5rem;">
+                    Allowed: txt, pdf, png, jpg, jpeg, docx, xlsx, csv, zip  
+                    <br>Max size: 16 MB
+                </p>
+            </div>
+
+            <!-- Security Info -->
+            <div style="
+                background:#0d0f1c;
+                border:1px solid #1e2235;
+                border-radius:8px;
+                padding:0.9rem 1rem;
+                margin-bottom:1.2rem;
+            ">
+                <p style="font-size:0.78rem; color:#6b7280; display:flex; gap:0.5rem;">
+                    <span style="color:#818cf8;">🔐</span>
+                    <span>
+                        Files are encrypted using 
+                        <strong style="color:#818cf8;">AES-256-CBC</strong> 
+                        with a unique IV.  
+                        Integrity is verified using 
+                        <strong style="color:#818cf8;">SHA-256</strong>.
+                    </span>
+                </p>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary">
+                🔒 Encrypt & Upload
+            </button>
+
+        </form>
+
+        <!-- Back -->
+        <div style="margin-top:1rem; text-align:center;">
+            <a href="{{ url_for('files.my_files') }}"
+               style="color:#6b7280; font-size:0.8rem; text-decoration:none;">
+                ← Back to My Files
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- JS Enhancements -->
+<script>
+
+function showFileInfo() {
+    const input = document.getElementById("fileInput");
+    const info = document.getElementById("fileInfo");
+
+    if (input.files.length > 0) {
+        const file = input.files[0];
+        const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+
+        info.innerHTML = `
+            📄 <strong>${file.name}</strong><br>
+            Size: ${sizeMB} MB
+        `;
+    }
+}
+
+function validateFile() {
+    const input = document.getElementById("fileInput");
+
+    if (input.files.length === 0) {
+        alert("Please select a file.");
+        return false;
+    }
+
+    const file = input.files[0];
+    const maxSize = 16 * 1024 * 1024;
+
+    if (file.size > maxSize) {
+        alert("File size exceeds 16 MB limit.");
+        return false;
+    }
+
+    return true;
+}
+
+</script>
+
+{% endblock %}

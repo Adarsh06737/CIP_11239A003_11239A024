@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-wrap">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flashes">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="auth-card">
+
+        <!-- Title -->
+        <h2 style="text-align:center; margin-bottom:1.8rem;">
+            🔐 Secure Login
+        </h2>
+
+        <!-- Form -->
+        <form method="POST" action="{{ url_for('auth.login') }}">
+
+            <!-- Username -->
+            <div class="form-group">
+                <label>Username</label>
+                <input 
+                    type="text" 
+                    name="username" 
+                    placeholder="Enter your username" 
+                    required 
+                    autofocus>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group" style="position:relative;">
+                <label>Password</label>
+
+                <input 
+                    type="password" 
+                    id="password"
+                    name="password" 
+                    placeholder="Enter your password" 
+                    required>
+
+                <!-- Show/Hide Button -->
+                <span onclick="togglePassword()"
+                      style="position:absolute; right:10px; top:34px; cursor:pointer; font-size:0.85rem; color:#9ca3af;">
+                      👁
+                </span>
+            </div>
+
+            <!-- Submit -->
+            <div style="margin-top:1.5rem;">
+                <button type="submit" class="btn btn-primary">
+                    Sign In
+                </button>
+            </div>
+
+        </form>
+
+        <!-- Footer -->
+        <div class="auth-footer">
+            Don't have an account?
+            <a href="{{ url_for('auth.register') }}">
+                Register here
+            </a>
+        </div>
+
+        <!-- Security Note -->
+        <p style="margin-top:1rem; font-size:0.75rem; color:#6b7280; text-align:center;">
+            🔒 Your credentials are protected using SHA-256 hashing
+        </p>
+
+    </div>
+</div>
+
+<!-- JS for Password Toggle -->
+<script>
+function togglePassword() {
+    const pwd = document.getElementById("password");
+    pwd.type = pwd.type === "password" ? "text" : "password";
+}
+</script>
+
+{% endblock %}

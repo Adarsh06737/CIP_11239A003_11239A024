@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header" style="margin-bottom:2rem;">
+    <h1 style="font-size:1.8rem; margin-bottom:0.5rem;">My Files</h1>
+    <p style="color:#9ca3af; font-size:0.9rem;">
+        All files are securely encrypted using AES-256 and verified using SHA-256.
+    </p>
+</div>
+
+{% if files %}
+<!-- Stats -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value" style="color:#818cf8;">{{ files|length }}</div>
+        <div class="stat-label">Total Files</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" style="color:#34d399;">{{ files|length }}</div>
+        <div class="stat-label">Encrypted</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" style="color:#f87171;">0</div>
+        <div class="stat-label">Integrity Issues</div>
+    </div>
+</div>
+{% endif %}
+
+<div class="card">
+    <div class="card-header">
+        <h2>📁 Encrypted Files</h2>
+        <a href="{{ url_for('files.upload') }}" class="btn btn-neutral">
+            + Upload File
+        </a>
+    </div>
+
+    {% if files %}
+    <div style="overflow-x:auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>File</th>
+                    <th>Uploaded</th>
+                    {% if session['role'] == 'admin' %}<th>Owner</th>{% endif %}
+                    <th>Hash</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for file in files %}
+                <tr>
+
+                    <!-- File Info -->
+                    <td>
+                        <div class="file-name-cell">
+                            <div class="file-icon">
+                                {% set ext = file['original_name'].rsplit('.', 1)[-1].lower() %}
+                                {% if ext in ['pdf'] %}📄
+                                {% elif ext in ['png','jpg','jpeg'] %}🖼️
+                                {% elif ext in ['zip'] %}🗜️
+                                {% elif ext in ['docx','txt'] %}📃
+                                {% else %}📁{% endif %}
+                            </div>
+
+                            <div>
+                                <div class="file-primary">
+                                    {{ file['original_name'] }}
+                                </div>
+                                <div class="file-hash">
+                                    {{ file['stored_name'][:18] }}...
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+
+                    <!-- Date -->
+                    <td style="color:#9ca3af; white-space:nowrap;">
+                        {{ file['uploaded_at'][:16] }}
+                    </td>
+
+                    <!-- Admin Owner -->
+                    {% if session['role'] == 'admin' %}
+                    <td>
+                        <span class="badge badge-yellow">
+                            {{ file['owner_name'] }}
+                        </span>
+                    </td>
+                    {% endif %}
+
+                    <!-- Hash -->
+                    <td>
+                        <span title="{{ file['file_hash'] }}"
+                              style="font-family:monospace; font-size:0.7rem; color:#4b5563;">
+                            {{ file['file_hash'][:18] }}...
+                        </span>
+                    </td>
+
+                    <!-- Actions -->
+                    <td>
+                        <div class="action-row">
+
+                            <a href="{{ url_for('files.download', file_id=file['id']) }}"
+                                class="btn btn-success"
+                                title="Decrypt and download file">
+                                🔓 Decrypt & Download
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('files.delete', file_id=file['id']) }}"
+                                  onsubmit="return confirm('⚠️ This action cannot be undone.\nDelete this file permanently?')"
+                                  style="margin:0;">
+                                <button type="submit"
+                                        class="btn btn-danger"
+                                        title="Delete file permanently">
+                                    🗑
+                                </button>
+                            </form>
+
+                        </div>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+        <div style="font-size:2rem; margin-bottom:10px;">📂</div>
+        <p style="font-size:1rem; margin-bottom:1rem;">
+            No files uploaded yet
+        </p>
+        <a href="{{ url_for('files.upload') }}" class="btn btn-primary">
+            Upload your first file
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
